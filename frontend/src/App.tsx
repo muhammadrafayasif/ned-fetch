@@ -325,7 +325,7 @@ const Form = () => {
                 ) : (
                   <img
                     src={captchaUrl ?? "/error.png"}
-                    height={25}
+                    height={50}
                     alt="CAPTCHA"
                     onClick={() => loadCaptcha()}
                     onError={() => setCaptchaUrl("/error.png")}

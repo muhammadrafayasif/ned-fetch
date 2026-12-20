@@ -37,7 +37,7 @@ async def get_captcha():
         session_id = captcha_res.cookies.get(SESSION_ID)
 
         if not session_id:
-            raise HTTPException(status_code=500, detail="Could not retrieve SESSION ID")
+            raise HTTPException(status_code=captcha_res.status_code, detail="Could not retrieve SESSION ID, please try again later..")
 
         response = Response(content=captcha_res.content, media_type="image/png")
         response.headers["X-Session-Token"] = session_id
